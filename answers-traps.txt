@@ -1,0 +1,29 @@
+# RISC-V Assembly Answers
+
+**1. Which registers contain arguments to functions?**
+
+The first eight function arguments are passed in registers a0 through a7. In the call to printf in main, the value 13 is stored in register a2.
+
+**2. Where is the call to function f? Where is the call to g?**
+
+There are no explicit calls to f or g in main. The compiler optimized these calls away and calculated the result at compile time. This is why we do not see calls to f or g in main's assembly code.
+
+**3. At what address is printf located?**
+
+The address of printf is 0x70c.
+
+**4. What value is in ra just after the jalr to printf in main?**
+
+The return address is 0x3c, which is the address of the instruction immediately following the call to printf.
+
+**5. What is the output of the given printf statement?**
+
+The output is:
+
+`He110 World`
+
+If the system were big-endian, i would need to be set to 0x726c6400 to produce the same output. The value 57616 would remain unchanged.
+
+**6. What is printed after y= and why?**
+
+The value printed after y= is undefined because the printf statement has only one integer argument but contains two %d format specifiers. The second specifier attempts to read a nonexistent argument, resulting in undefined behavior.

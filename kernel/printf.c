@@ -165,6 +165,7 @@ panic(char *s)
   pr.locking = 0;
   printf("panic: ");
   printf("%s\n", s);
+  backtrace();
   panicked = 1; // freeze uart output from other CPUs
   for(;;)
     ;
@@ -175,4 +176,25 @@ printfinit(void)
 {
   initlock(&pr.lock, "pr");
   pr.locking = 1;
+}
+
+void
+backtrace(void)
+{
+  printf("backtrace:\n");
+
+  uint64 fp = r_fp();
+  uint64 stack_page = PGROUNDDOWN(fp);
+
+  while (PGROUNDDOWN(fp) == stack_page) {
+    uint64 ra = *(uint64 *)(fp - 8);
+    printf("%p\n", (void *)ra);
+
+    uint64 previous_fp = *(uint64 *)(fp - 16);
+
+    if (PGROUNDDOWN(previous_fp) != stack_page)
+      break;
+
+    fp = previous_fp;
+  }
 }
